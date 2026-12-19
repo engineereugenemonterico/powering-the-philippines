@@ -890,7 +890,21 @@ ${M('Use this <b>after</b> you answer, to check and learn from your mistakes. Pe
 <h2>Statement on the use of AI</h2>
 <div class="card tint"><p>As allowed by the competition’s Key Rules, AI tools <b>assisted</b> in drafting text and writing the code for the interactive pages. The <b>learning design</b> (choice of competencies, lesson sequence, the 5E structure, activities, assessments, rubrics and Philippine context) is the author’s own. The author reviewed and verified all content for accuracy and curriculum alignment, and made the final decisions on every page.</p>
 <p style="margin:0"><b>Engr. Eugene Patrick F. Monterico, RME, REE, LPT</b> · Module author</p></div>
-<h2>Copyright</h2><p style="font-size:15px">© 2026 Eugene Patrick F. Monterico. The author retains copyright and grants the organizers of the 2026 Division Scilympics (SDO I Pangasinan) the right to feature, share and adapt this module for teacher training and promotion. No learner personal data is collected: answers and notes are saved only on the learner’s own device.</p>`}
+<h2>Copyright</h2><p style="font-size:15px">© 2026 Eugene Patrick F. Monterico. The author retains copyright and grants the organizers of the 2026 Division Scilympics (SDO I Pangasinan) the right to feature, share and adapt this module for teacher training and promotion. No learner personal data is collected: answers and notes are saved only on the learner’s own device.</p>
+<div class="card" style="margin-top:26px;text-align:center;background:linear-gradient(135deg,#14213d,#1f7a70);color:#fff;border:0">
+<div style="font-size:46px">🎉</div>
+<h2 style="color:#ffb703;margin:6px 0">You have reached the end of the module!</h2>
+<p style="max-width:640px;margin:8px auto 16px">Great work, future engineer and scientist. Before you close this module, make sure you have done these:</p>
+<div style="text-align:left;max-width:520px;margin:0 auto 18px;line-height:1.9">
+✅ Finished all 4 lessons and their Quick Checks<br>
+✅ Answered the <b>Post-Test</b><br>
+✅ Submitted your <b>Performance Task</b> to your teacher<br>
+✅ Written your reflection and printed your <b>Certificate</b></div>
+<a class="btn" href="#/progress">🏆 My Progress &amp; Certificate</a>
+<a class="btn" href="#/posttest" style="background:#fff">📝 Post-Test</a>
+<a class="btn" href="#/home" style="background:#fff">⟲ Back to Cover</a>
+<p style="margin-top:16px;font-size:14px;opacity:.85">Your answers and notes stay saved on this device, so you can come back anytime.</p>
+</div>`}
 ];
 
 </script>
@@ -1397,7 +1411,7 @@ function show(){
   window.SIMRUN=(window.SIMRUN||0)+1; // stops animation loops of the previous page
   const prev=PAGES[i-1],next=PAGES[i+1];
   $('#main').innerHTML=(p.full?'':'<div class="wrap page">')+p.html+(p.full?'':'</div>')+
-    `<div class="wrap"><div class="pager">${prev?`<a class="btn alt" href="#/${prev.id}">← ${prev.title}</a>`:'<span></span>'}${next?`<a class="btn" href="#/${next.id}">${next.title} →</a>`:''}</div></div>`;
+    `<div class="wrap"><div class="pager">${prev?`<a class="btn alt" href="#/${prev.id}">← ${prev.title}</a>`:'<span></span>'}${next?`<a class="btn" href="#/${next.id}">${next.title} →</a>`:`<a class="btn" href="#/home">⟲ Back to Cover</a>`}</div></div>`;
   $('#ptitle').textContent=p.id==='home'?'Powering the Philippines':p.title;
   document.title=p.title+' · Powering the Philippines';
   visited.add(p.id);ST.set('visited',[...visited]);progress();toc(p.id);
