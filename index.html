@@ -33,6 +33,12 @@ img{max-width:100%}
 .prog{height:6px;background:var(--line)} .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--south),var(--leaf),var(--volt));transition:width .5s}
 @media(max-width:560px){.bar .lbl{display:none}}
 
+.jump{display:flex;gap:6px;overflow-x:auto;padding:7px 12px;max-width:1200px;margin:0 auto;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.jump a{flex:0 0 auto;display:flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap}
+.jump a:hover{border-color:var(--south)}
+.jump a.cur{background:var(--volt);border-color:var(--volt);color:#14213d}
+.jump a.dn::after{content:"✔";font-size:11px;color:var(--leaf)}
+.jump a.cur.dn::after{color:#14213d}
 /* ===== drawer (table of contents) ===== */
 .drawer{position:fixed;inset:0 auto 0 0;width:min(330px,88vw);background:var(--card);z-index:60;transform:translateX(-105%);transition:transform .25s;overflow:auto;box-shadow:var(--shadow);padding:16px}
 .drawer.open{transform:none}
@@ -207,6 +213,7 @@ footer{padding:24px 0 40px;border-top:1px solid var(--line);font-size:13.5px;col
     <button id="mode" aria-label="Toggle dark mode">🌙</button>
   </div>
   <div class="prog" title="Your progress"><i id="pg"></i></div>
+  <nav class="jump" id="jump" aria-label="Jump to any page"></nav>
 </div>
 <div class="shade" id="shade"></div>
 <nav class="drawer" id="drawer" aria-label="Table of contents">
@@ -1403,6 +1410,12 @@ function toc(cur){
     h+=`<a href="#/${p.id}" class="${p.id===cur?'cur':''}"><span class="ic">${p.icon}</span><span>${p.title}</span>${visited.has(p.id)?'<span class="dn">✔</span>':''}</a>`});
   $('#toc').innerHTML=h;$$('#toc a').forEach(a=>a.onclick=()=>openD(false));
 }
+const SHORT={home:'Cover',overview:'Overview',pretest:'Pre-Test',l1:'Lesson 1',l2:'Lesson 2',l3:'Lesson 3',l4:'Lesson 4',review:'Review',further:'Go Further',lab:'Task',posttest:'Post-Test',progress:'Progress',glossary:'Glossary',key:'Answer Key',refs:'Credits'};
+function jump(cur){
+  const j=$('#jump');if(!j)return;
+  j.innerHTML=PAGES.map(p=>`<a href="#/${p.id}" class="${p.id===cur?'cur':''} ${visited.has(p.id)&&p.id!==cur?'dn':''}" ${p.id===cur?'aria-current="page"':''}>${p.icon} ${SHORT[p.id]||p.title}</a>`).join('');
+  const c=j.querySelector('.cur');if(c)j.scrollLeft=c.offsetLeft-j.clientWidth/2+c.clientWidth/2;
+}
 
 /* ---------- router ---------- */
 function show(){
@@ -1415,7 +1428,7 @@ function show(){
     `<div class="wrap"><div class="pager">${prev?`<a class="btn alt" href="#/${prev.id}">← ${prev.title}</a>`:'<span></span>'}${next?`<a class="btn" href="#/${next.id}">${next.title} →</a>`:`<a class="btn" href="#/home">⟲ Back to Cover</a>`}</div></div>`;
   $('#ptitle').textContent=p.id==='home'?'Powering the Philippines':p.title;
   document.title=p.title+' · Powering the Philippines';
-  visited.add(p.id);ST.set('visited',[...visited]);progress();toc(p.id);
+  visited.add(p.id);ST.set('visited',[...visited]);progress();toc(p.id);jump(p.id);
   scrollTo(0,0);
   init($('#main'));
   if(p.onShow)p.onShow();
