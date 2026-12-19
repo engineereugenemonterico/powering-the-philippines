@@ -846,7 +846,8 @@ ${M('25 items covering all four lessons. You can use a calculator. Take your tim
 <p>1. The most interesting thing I learned about electromagnetism is…</p><textarea rows="2" data-save="ref1"></textarea>
 <p>2. One idea I still find difficult, and how I will work on it:</p><textarea rows="2" data-save="ref2"></textarea>
 <p>3. How can electromagnetism help make the Philippines more sustainable and progressive?</p><textarea rows="2" data-save="ref3"></textarea></div>
-<h3>📜 Certificate of completion</h3><div data-cert></div>`},
+<h3>📜 Certificate of completion</h3><div data-cert></div>
+<div class="card" style="margin-top:22px"><h3>🔄 Start over</h3><p>Using a shared computer, or want to try everything again? This clears <b>all</b> your scores, badges, notes and reflections <b>on this device only</b>.</p><button class="btn alt" data-resetall>🔄 Clear my progress and start over</button></div>`},
 
 /* ================= GLOSSARY ================= */
 {id:'glossary',icon:'🔤',group:'Resources',title:'Glossary',html:`
@@ -1445,6 +1446,7 @@ function init(root){
   $$('[data-badges]',root).forEach(renderBadges);
   $$('[data-results]',root).forEach(renderResults);
   $$('[data-cert]',root).forEach(renderCert);
+  $$('[data-resetall]',root).forEach(b=>b.onclick=()=>{if(!confirm('Clear ALL your scores, badges and notes on this device? This cannot be undone.'))return;Object.keys(localStorage).filter(k=>k.startsWith('ptp_')).forEach(k=>localStorage.removeItem(k));location.hash='#/home';location.reload()});
 }
 
 /* sort: data-sort='{"bins":[["m","🧲 Sticks"],["n","🚫 Does not"]],"items":[["Iron nail","m"],...],"ok":"msg","hint":"msg"}' */
